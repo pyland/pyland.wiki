@@ -1,12 +1,11 @@
-
 The following is an example of how objects are created and added to the engine and a map to render.
 
 To create a character object:
 
-    `shared_ptr<Character> new_character = make_shared<Character>();`
-    `new_character->set_name("John");`
-    `new_character->set_x_position(start_x);`
-    `new_character->set_y_position(start_y);`
+    shared_ptr<Character> new_character = make_shared<Character>();
+    new_character->set_name("John");
+    new_character->set_x_position(start_x);
+    new_character->set_y_position(start_y);
 
 
 To add a character to the object manager:
