@@ -33,11 +33,13 @@ When the code crashes on exit, that is why. This is an understood problem that j
 
 --
 
-TODO: Something about `kill_thread`.
+There exists one more thread, `kill_thread`. This is created with the interpreter. It has a lockable vector, `entitythreads`, which is used to keep track of everything it wants to kill. Currently it does not stop when they are dead.
+
+This sleeps for a while and on resumption looks for a dirty flag on each `entitythread` to tell whether to kill (it kills on inactivity). This should require a two-pass situation in an ideal world because just-spawned `entitythreads` can be treated unfairly. Further, this needs to hook into the upcoming clock system.
 
 ---
 
-The only other known lock in play is the one around `entitythreads`, a vector passed to `thread_killer`. This can cause a deadlock:
+The only other known lock in play is the one around `entitythreads`, the vector passed to `thread_killer`. This can cause a deadlock:
 
     kill_thread gets entitythreads lock
     GIL taken to make new entitythread
