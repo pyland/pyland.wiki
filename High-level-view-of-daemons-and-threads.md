@@ -14,3 +14,19 @@ An `EntityThread` has two lifetimes:
 
 * The `std::thread` owned by the `EntityThread`.
 
+The `std::thread` is where the asynchronous Python code gets run. A quick overview is something like:
+
+    make_python_thread()
+    lock_python_GIL_with_current_thread()
+
+    loop:
+        try:
+            run(python_bootstrapper_code)
+        catch:
+            deal_with_errors()
+
+The `run(python_bootstrapper_code)` calls Python's compilation and evaluation routine, so locking is freely dealt with inside the thread. This is currently working reliably; no problems come from this.
+
+The outer `EntityThread` object owns the `std::thread`, so it must clean up the thread on destruction. This is currently not implemented as a naïve implementation will have large (possible indefinite) destruction times. One quick-and-dirty hack could be to detach the thread, but this is technically undefined behaviour on closure and not at all safe with all the mutable state flying around.
+
+When the code crashes on exit, that is why. This is an understood problem that just needs more time.
