@@ -30,3 +30,18 @@ The `run(python_bootstrapper_code)` calls Python's compilation and evaluation ro
 The outer `EntityThread` object owns the `std::thread`, so it must clean up the thread on destruction. This is currently not implemented as a naïve implementation will have large (possible indefinite) destruction times. One quick-and-dirty hack could be to detach the thread, but this is technically undefined behaviour on closure and not at all safe with all the mutable state flying around.
 
 When the code crashes on exit, that is why. This is an understood problem that just needs more time.
+
+--
+
+TODO: Something about `kill_thread`.
+
+---
+
+The only other known lock in play is the one around `entitythreads`, a vector passed to `thread_killer`. This can cause a deadlock:
+
+    kill_thread gets entitythreads lock
+    GIL taken to make new entitythread
+    entitythread adding gets entitythread lock (WAITS)
+    kill_thread gets GIL to kill a thread (WAITS)
+
+This `entitythreads.lock.lock()` **should never be called with the GIL**.
