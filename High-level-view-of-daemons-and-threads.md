@@ -25,7 +25,7 @@ The `std::thread` is where the asynchronous Python code gets run. A quick overvi
         catch:
             deal_with_errors()
 
-The `run(python_bootstrapper_code)` calls Python's compilation and evaluation routine, so locking is freely dealt with inside the thread. This is currently working reliably; no problems come from this.
+The `run(python_bootstrapper_code)` calls Python's compilation and evaluation routine, so locking is freely dealt with inside the thread. Whilst this works, the code around it does not regularly release the GIL. This sometimes causes a deadlock.
 
 The outer `EntityThread` object owns the `std::thread`, so it must clean up the thread on destruction. This is currently not implemented as a naïve implementation will have large (possible indefinite) destruction times. One quick-and-dirty hack could be to detach the thread, but this is technically undefined behaviour on closure and not at all safe with all the mutable state flying around.
 
