@@ -1,3 +1,3 @@
-Welcome to the Project Zygote wiki!
+Welcome to the Pyland wiki!
 
-That's just the code name ;)
+Use the navigation bar on the right to browse articles.
