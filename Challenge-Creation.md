@@ -26,4 +26,22 @@ Then create the following Object layers, again, in this order:
 Use these layers as the base to interact with the engine. You can add additional layers if you want to to build up more detailed terrain.
 
 ## Writing the challenge code
-In the 
+Challenges are written in C++ code. From the project's root directory, navigate to src/challenges. In challenges, copy the base_challenge.cpp and base_challenge.hpp files and rename them to use names for the new challenges you want to introduce - I'll use NAME as the placehold in this tutorial. 
+
+You need to then add this challenge to the Makefile. Go to project's root directorn then into src/. Open up Makefile.files and, under the CHALLENGE_OBJS target, add the name of the challenge to the list. If this is not the last element in the list, make sure you add a space and then a backslash after the name, like so:
+
+`CHALLENGE_OBJS = \`
+
+`...`
+
+`challenges/NAME.o \`
+
+`...`
+
+Now, go into the .cpp and .hpp files you copied. Change the name's of the classes to the NAME you selected for the challenge.
+
+
+
+
+
+
