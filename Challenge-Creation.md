@@ -20,9 +20,10 @@ Then create the following Object layers, again, in this order:
 * Overlay: Put tiles which have transparent regions on this layer e.g. trees.
 * Collisions: Mark collisions on this layer. You can use any tile that you want as the engine uses the fact that a tile is at this point on the layer to make a tile collidable.
 * Objects: This layer is for tiles which you will never need to move or interact with. It is used for tiles that you wish to change on the map e.g. animating some grass.
-* Objects: Put any characters on this layer. This will be the image of the characer and then give it a name such as sprite/1 or crocodile/1. The names are in a class/name format.
-* Interactions:This layer is for objects that you will interact with e.g. fruit or crates. You place the object on this layer. Use Ctrl to lock the objects to a grid position when you place the object.
+* Objects: Put any characters on this layer. . This will be the image of the characer and then give it a name such as sprite/1 or crocodile/1. The names are in a class/name format.
+* Interactions: This layer is for objects that you will interact with e.g. fruit or crates. You place the object on this layer. Use Ctrl to lock the objects to a grid position when you place the object.
 
+Use these layers as the base to interact with the engine. You can add additional layers if you want to to build up more detailed terrain.
 
 ## Writing the challenge code
 In the 
