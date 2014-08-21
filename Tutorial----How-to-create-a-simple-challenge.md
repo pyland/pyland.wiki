@@ -1,6 +1,6 @@
 The following simple tutorial as a walk through of the process to create a simple challenge
 
-# Creating challenges
+## Creating challenges map
 To create challenges you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
 
 Once you've installed Tiled, open up the editor and then work through the tutorials on the Tiled website: https://github.com/bjorn/tiled/wiki. 
