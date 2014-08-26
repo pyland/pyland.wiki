@@ -1,5 +1,10 @@
-## Event System
-The event system is used to manage events which occur during the game. The event System makes use of C++11 lambda functions which are added to a thread-safe queue. These events are added to the queue in a FIFO priority and this is based upon the time when the add_event call completes. The event queues have multiple writers but only one reader. The events are only executed by this one reader. It is a requirement that none of the other threads in the engine make ANY changes to the game state except via the Event System. If they do make such changes, they are not thread-safe and the state of the game will be undefined. Thus, make all changes to game state via events as these execute in the main thread and are processed at the start of the next frame. The implementation is thoroughly commented in [event_manager.hpp](https://github.com/pyland/pyland/blob/master/src/event_manager.hpp) and [event_manager.cpp](https://github.com/pyland/pyland/blob/master/src/event_manager.cpp). 
+# Purpose  of this docoument
+This document serves to give a broad overview of the engine and its subsystems. Further, more detailed explanations can be found in the header and code files of the individual classes which implement these systems.
+
+
+# Event System
+## Overview
+The event system is used to manage events which occur during the game. The Event System makes use of C++11 lambda functions which are added to a thread-safe queue. These events are added to the queue in a FIFO priority and this is based upon the time when the add_event call completes. The event queues have multiple writers but only one reader. The events are only executed by this one reader. It is a requirement that none of the other threads in the engine make ANY changes to the game state except via the Event System. If they do make such changes, they are not thread-safe and the state of the game will be undefined. Thus, make all changes to game state via events as these execute in the main thread and are processed at the start of the next frame. The implementation is thoroughly commented in [event_manager.hpp](https://github.com/pyland/pyland/blob/master/src/event_manager.hpp) and [event_manager.cpp](https://github.com/pyland/pyland/blob/master/src/event_manager.cpp). 
 
 The event system uses two queues, one for the current frame and one for the next frame.
 
@@ -51,6 +56,7 @@ EventManager::get_instance().add_timed_event(GameTime::duration(0.025), [this] (
 ***
 
 # Object Manager
+##Overview
 The object manager is implemented and described in [object_manager.hpp](https://github.com/pyland/pyland/blob/master/src/object_manager.hpp) and [object_manager.cpp](https://github.com/pyland/pyland/blob/master/src/object_manager.cpp).  This class holds the database of all the objects in the game. It manages the objects and is used to unload them. Objects are given ids by the object manager and these ids start at one with zero indicating an invalid object. These object ids are generated in a thread safe manner.
 
 **IMPORTANT** Object shared pointers should NEVER be stored in the game or engine. Instead, **object ids should be stored**. This allows correct destruction of the objects when a challenge is unloaded as then the reference count of the pointers will reach 0 and they will be destructed.
@@ -59,13 +65,17 @@ The shared pointers are to be used when an object needs to be manipulated, such 
 ***
 
 # Rendering system
+##Overview
 The rendering system is built on top of Opengl ES 2.0. The main component is renderable_component which is implemented and commented in [renderable_component.hpp](https://github.com/pyland/pyland/blob/master/src/renderable_component.hpp) and [renderable_component.cpp](https://github.com/pyland/pyland/blob/master/src/renderable_component.cpp). 
 This class holds all the references to the data needed to render the geometry. The idea is that this data is generated and then put into this object so that it then owns this data and is responsible for cleaning it up. When an object is rendered, this object's information is queried and used in the rendering loops.
 For example, each object has a RenderableComponent and then in the MapViewer render loop, each one is fetched and then the data contained within it is used to draw the object. The aim is to separate the rendering code from the object and Map classes.
 
 The rendering system uses a set of shaders which are managed by a shader manager. Additionally, textures are managed by a texture manager class.
 
-The image below shows the rendering sequence.
+The main game loop can be gound in [main.cpp](https://github.com/pyland/pyland/blob/master/src/maiin.cpp). and consists of the loop to keep the game alive whilst a challenge is running and then an inner loop which handles render and process events and input for the current challenge.
+
+
+The image below shows the rendering sequence that occurs for a map, this is within MapViewer.
 ![The rendering sequence](https://github.com/pyland/pyland/blob/master/docs/images/map_render_sequence.png)
 
 
@@ -75,10 +85,13 @@ The image below shows what objects the map viewer makes use of to render the gam
 
 ***
 
-# Important Classes
+# Additional Important Classes
 Below is the set of important classes
 ## Map
 The Map object holds all the data needed to render the map such as the map's layers and collision detection information.
+
+## MapViewer
+The MapViewer objects takes a map and renders it and all of the objects associated with it.
 
 ## MapObject
 This object is used to represent anything which can be rendered onto a map. It holds information such as the position and status of the object and also generates the object's vertex and texture data, before passing it onto its renderable component. MapObjects can be programmed through user-written scripts but cannot be selected by the user. This means that they can be used to write AI such as NPCs.
