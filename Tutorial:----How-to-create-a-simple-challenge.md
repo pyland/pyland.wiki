@@ -1,4 +1,4 @@
-The following simple tutorial as a walk through of the process to create a simple challenge
+The following simple tutorial is a walk through of the process to create a simple challenge
 
 ## Creating challenges map
 To create challenges you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
@@ -41,6 +41,8 @@ You need to then add this challenge to the Makefile. Go to project's root direct
 `...`
 
 Now, go into the .cpp and .hpp files you copied. Change the name's of the classes to the NAME you selected for the challenge.
+
+You're now ready to start writing a challenge. Take a look at some of the challenges that have already been written in the challenges directory to get an idea of how you can use the different systems in the engine to build challenges.
 
 
 
