@@ -29,7 +29,7 @@ Use these layers as the base to interact with the engine. You can add additional
 
 Once you've finished building your map, save it into the maps directory with the same file name as your challenge, adding the .tmx file extension. This will allow it to be loaded by the engine.
 
-## Writing the challenge code
+# Setting up challenge code
 Challenges are written in C++ code. From the project's root directory, navigate to src/challenges. In challenges, copy the base_challenge.cpp and base_challenge.hpp files and rename them to use names for the new challenges you want to introduce - I'll use NAME as the placehold in this tutorial. 
 
 You need to then add this challenge to the Makefile. Go to project's root directorn then into src/. Open up Makefile.files and, under the CHALLENGE_OBJS target, add the name of the challenge to the list. If this is not the last element in the list, make sure you add a space and then a backslash after the name, like so:
@@ -63,6 +63,8 @@ break;
 
 Once this code has been added, you can run your challenge. Do this by setting the next_challege field to your challenge's id. This needs to be the ChallengeData class that is created in the main function, before the game loop begins rendering. ALternatively, open up the StartScreen challenge and add another interaction square to warp you to your challenge when the player steps onto it.
 
+# Writing challenges
+Challenges are written using API calls available in Engine and in ChallengeHelper, as well as other objects in the engine. 
 
 
 
@@ -81,7 +83,7 @@ Walkability::BLOCKED,
 ```
 ## Making interactable elements
 Interactable elements are objects which have been added to the Interactions layer. They are not rendered to the map. If you want something to be visible at this point, add the tile onto one of the tile layers in Tiled e.g. Overlay. 
-When a map object moves onto this position then this interaciton wil be called.
+When a map object moves onto this position then this interaciton wil be called. As such, they are used to trigger events such as adding items to a crate when the player moves next to it or showing some text when the user stands next to a sign.
 
 Here is some example code:
 ```
@@ -92,6 +94,33 @@ ChallengeHelper::make_interaction("dropoff/", [] (int id_of_object_to_trigger) {
 
     return true;
 });
+```
+###Making Objects
+Objects are added to the Objects layer in the map (using Tiled). These objects are not rendered instead, these objects define named positions on the map which you can then use to make objects.  The make_objects function in ChallengeHelper is used to create objects from these named positions. This feature allows you to specify spawn points for objects the user can  interact with such as crocodiles. These objects can have their own scripts that can be executed, as explained in the next section.
+ 
+Here is some example code showing you how to create an object:
+```
+int croc_id = ChallengeHelper::make_object(
+this,
+"sprite/crocodile/1",
+Walkability::BLOCKED,
+"north/still/1"
+);
+```
+
+
+### Adding NPCs' AI
+To create the AI for NPCs, you can add a script to them. This will function in exactly the same way as the sprites however, the player cannot control the NPC or view their script in-game. Use this after a call to make_object.
+
+```
+//Get the object's properties, replace this with the name of your character
+auto properties(map->locations.at("Objects/"+ YOUR_CHARACTER_NAME)); //Objects refers to the layer here
+//Specify the object's script, this file path is relative to src/python_embed/scripts.
+auto *a_thing(new Entity(properties.location, "" + OBJECT_SCRIPT_FILE_NAME, OBJECT_ID));
+//Add the object to the interpreter so that it's script will be executed
+croc->daemon = std::make_unique<LockableEntityThread>(challenge_data->interpreter->register_entity(*a_thing));
+//Start the script
+croc->daemon->value->halt_soft(EntityThread::Signal::RESTART);
 ```
 
 ##Printing output
