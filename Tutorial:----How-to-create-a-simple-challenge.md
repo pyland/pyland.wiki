@@ -1,4 +1,4 @@
-The following tutorial is a walk through of the process to create a simple challenge.
+The following tutorial is a walk-through of the process to create a simple challenge.
 You will need to have intermediate C++ knowledge to follow this tutorial and basic experience with Makefiles is useful.
 
 ## Creating a challenge map
@@ -23,17 +23,17 @@ Then create the following Object layers, again, in this order:
 * Overlay: Put tiles which have transparent regions on this layer e.g. trees.
 * Collisions: Mark collisions on this layer. We suggest using the cross tile in the test tileset for this.
 * Objects (TMX Tile layer) This layer is for tiles which you will never need to move or interact with. It is used for tiles that you wish to change on the map e.g. animating some grass.
-* Objects (TMX Object layer): Put any characters and objects on this layer. This will be the image of the characer and then give it a name such as sprite/1, fruit/1 or crocodile/1. The names are in a class/name format. This will identify the postion where you want to create the character in the C++ code of the challenge. **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
+* Objects (TMX Object layer): Put any characters and objects on this layer. This will be the image of the character and then give it a name such as sprite/1, fruit/1 or crocodile/1. The names are in a class/name format. This will identify the position where you want to create the character in the C++ code of the challenge. **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
 * Interactions: This layer is for creating interaction points. Objects placed onto this layer are not rendered on the map. Instead, when you create an interaction point in C++, this object serves to provide a way to name a location on the map.  **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
 
-Use these layers as the base to interact with the engine. You can add additional layers if you want to to build up more detailed terrain.
+Use these layers as the base to interact with the engine. You can add additional layers if you want to build up more detailed terrain.
 
 Once you've finished building your map, save it into the maps directory with the same file name as your challenge, adding the .tmx file extension. This will allow it to be loaded by the engine.
 
 # Setting up challenge code
-Challenges are written in C++ code. From the project's root directory, navigate to src/challenges. In challenges, copy the base_challenge.cpp and base_challenge.hpp files and rename them to use names for the new challenges you want to introduce - I'll use NAME as the placehold in this tutorial. 
+Challenges are written in C++ code. From the project's root directory, navigate to src/challenges. In challenges, copy the base_challenge.cpp and base_challenge.hpp files and rename them to use names for the new challenges you want to introduce - I'll use NAME as the placeholder in this tutorial. 
 
-You need to then add this challenge to the Makefile. Go to project's root directorn then into src/. Open up Makefile.files and, under the CHALLENGE_OBJS target, add the name of the challenge to the list. If this is not the last element in the list, make sure you add a space and then a backslash after the name, like so:
+You need to then add this challenge to the Makefile. Go to project's root directory then into src/. Open up Makefile.files and, under the CHALLENGE_OBJS target, add the name of the challenge to the list. If this is not the last element in the list, make sure you add a space and then a backslash after the name, like so:
 
 ```
 CHALLENGE_OBJS = \
@@ -42,13 +42,13 @@ challenges/NAME.o \
 ...
 ```
 
-Now, go into the .cpp and .hpp files you copied. Change the name's of the classes to the NAME you selected for the challenge. Remember to update the header guards!
+Now, go into the .cpp and .hpp files you copied. Change the names of the classes to the NAME you selected for the challenge. Remember to update the header guards!
 
 You're now ready to start writing a challenge. Take a look at some of the challenges that have already been written in the challenges directory to get an idea of how you can use the different systems in the engine to build challenges.
 
 The functions you need to put code in:
-* The construcutor:  You should place initialization code here. 
-* start: This function is called when the engine runs the challenge, you  can place additional initialization code here. Alternatively, if you want lazy initialization of the challenge, put your initilization code into start rather than the constructor.
+* The constructor:  You should place initialization code here. 
+* start: This function is called when the engine runs the challenge, you  can place additional initialization code here. Alternatively, if you want lazy initialization of the challenge, put your initialization code into start rather than the constructor.
 * finish: This function should be called when you want to finish the challenge. You need to update this function to use the challenge id that you assign to this challenge. This id uniquely identifies the challenge and is used to save progress.
 * The destructor: Perform any clean-up that you need to in this function.
 
@@ -81,9 +81,9 @@ Walkability::BLOCKED,
 "south/still/1"
 );
 ```
-## Making interactable elements
-Interactable elements are objects which have been added to the Interactions layer. They are not rendered to the map. If you want something to be visible at this point, add the tile onto one of the tile layers in Tiled e.g. Overlay. 
-When a map object moves onto this position then this interaciton wil be called. As such, they are used to trigger events such as adding items to a crate when the player moves next to it or showing some text when the user stands next to a sign.
+## Making interaction elements
+Interaction elements are objects which have been added to the Interactions layer. They are not rendered to the map. If you want something to be visible at this point, add the tile onto one of the tile layers in Tiled e.g. Overlay. 
+When a map object moves onto this position then this interaction will be called. As such, they are used to trigger events such as adding items to a crate when the player moves next to it or showing some text when the user stands next to a sign.
 
 Here is some example code:
 ```C++
@@ -96,7 +96,7 @@ ChallengeHelper::make_interaction("dropoff/", [] (int id_of_object_to_trigger) {
 });
 ```
 ###Making Objects
-Objects are added to the Objects layer in the map (using Tiled). These objects are not rendered instead, these objects define named positions on the map which you can then use to make objects.  The make_objects function in ChallengeHelper is used to create objects from these named positions. This feature allows you to specify spawn points for objects the user can  interact with such as crocodiles. These objects can have their own scripts that can be executed, as explained in the next section.
+Objects are added to the Objects layer in the map (using Tiled). These objects are not rendered instead, these objects define named positions on the map which you can then use to make objects.  The make_objects function in ChallengeHelper is used to create objects from these named positions. This feature allows you to specify spawn points for objects the user can interact with such as crocodiles. These objects can have their own scripts that can be executed, as explained in the next section.
  
 Here is some example code showing you how to create an object:
 ```C++
@@ -130,7 +130,7 @@ Engine::print_dialogue("Villager",
                        "Hi there!"
 );
 ```
-The first parameter is the name that will be displayed next to the text (the second paramter).
+The first parameter is the name that will be displayed next to the text (the second parameter).
 
 ### Picking up objects
 To allow NPCs and characters to pick up objects, you need to make the object pickupable. See the documentation in ChallengeHelper for more information. The following code demonstrates making an object pickupable:
@@ -150,7 +150,8 @@ ChallengeHelper::create_pickupable(object_location, object_location, finish_loca
 # Next steps
 That's all that you need to know to start working on a challenge. The basic process to initialize a challenge is as follows.
 * Start by adding a sprite for the player to control using make_sprite in ChallengeHelper
-* Iterate through your interactable objects and use make_interactable to create interaction points in the game such as the drop off point next to a crate
+* Iterate through your interaction objects and use make_interactable to create interaction points in the game such as the drop off point next to a crate
 * Iterate through your objects and use these to add in other player controllable characters, NPCs and objects the player can interact with (e.g. pick up), such as oranges.
 
 
+And that's it. We hope that you enjoy making challenges for Pyland!
