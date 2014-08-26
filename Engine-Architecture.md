@@ -61,5 +61,16 @@ For example, each object has a RenderableComponent and then in the MapViewer ren
 
 The image below shows the rendering sequence.
 ![The rendering sequence](https://github.com/pyland/pyland/blob/master/docs/images/map_render_sequence.png)
-### The mapViewer references
+
+
+The image below shows what objects  the map viewer makes use of to render the game.
 ![The map viewer references](https://github.com/pyland/pyland/blob/master/docs/images/map_viewer_references.png)
+
+## Map
+The Map object holds all the data needed to render the map such as the map's layers and collision detection information.
+
+## MapObject
+This object is used to represent anything which can be rendered onto a map. It holds information such as the poisiton and status of the object and also generates the object's vertex and texture data, before passing it onto its renderable component. MapObject's can be programmed through user-written scripts but cannot be selected by the user. This means that they can be used to write AI such as NPCs.
+
+## Sprite
+This object is used to represent characters that the player can play as. That is, the player can select then in-game and take manual control of them.
