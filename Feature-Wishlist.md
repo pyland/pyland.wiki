@@ -3,6 +3,8 @@
 #### GUI
 * [ ] Add smaller buttons - currently the graphics for the tiles are 64x64 tiles, thus limiting the smallest icon
 * [ ] Adding buttons for all the keybinding e.g. opening the editor and zoom
+* [ ] Add images of the sprites to the sprite selection buttons
+* [ ] Add sprite status updates to the sprite selection buttons
 
 #### Game Play
 * [ ] Open world playground - saveable sandboxed area for users to build there own world, using rewards from previous challenges.
@@ -31,3 +33,6 @@
 #### Distribution
 * [ ] Windows Port
 * [ ] Mac Port 
+
+#### Text 
+* 
