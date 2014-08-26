@@ -1,3 +1,4 @@
 Welcome to the Pyland wiki!
 
-Use the navigation bar on the right to browse articles.
+If you spot any issues with Pyland or have feature requests, please add them to the issue tracker.
+We are always happy to receive pull requests for Pyland, why not have a go at developing your own challenges or take a look at our feature wishlist.
