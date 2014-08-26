@@ -20,10 +20,10 @@ Then create the following Object layers, again, in this order:
 ### Layer description
 * Ground: Put the ground tiles on this layer e.g. the grass
 * Overlay: Put tiles which have transparent regions on this layer e.g. trees.
-* Collisions: Mark collisions on this layer. You can use any tile that you want as the engine uses the fact that a tile is at this point on the layer to make a tile collidable.
-* Objects: This layer is for tiles which you will never need to move or interact with. It is used for tiles that you wish to change on the map e.g. animating some grass.
-* Objects: Put any characters on this layer. . This will be the image of the characer and then give it a name such as sprite/1 or crocodile/1. The names are in a class/name format.
-* Interactions: This layer is for objects that you will interact with e.g. fruit or crates. You place the object on this layer. Use Ctrl to lock the objects to a grid position when you place the object.
+* Collisions: Mark collisions on this layer. We suggest using the cross tile in the test tileset for this.
+* Objects (TMX Tile layer) This layer is for tiles which you will never need to move or interact with. It is used for tiles that you wish to change on the map e.g. animating some grass.
+* Objects (TMX Object layer): Put any characters and objects on this layer. This will be the image of the characer and then give it a name such as sprite/1, fruit/1 or crocodile/1. The names are in a class/name format. This will identify the postion where you want to create the character in the C++ code of the challenge. **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
+* Interactions: This layer is for creating interaction points. Objects placed onto this layer are not rendered on the map. Instead, when you create an interaction point in C++, this object serves to provide a way to name a location on the map.  **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
 
 Use these layers as the base to interact with the engine. You can add additional layers if you want to to build up more detailed terrain.
 
@@ -53,25 +53,24 @@ The functions you need to put code in:
 
 To add your challenge to the game. Open up main.cpp and then find the pick_challenge function. 
 You need to add another case statement to this method. The following in the base code which you should customize to your challenge.
-```
+```C++
 case YOUR_CHALLENGE_ID:
+//The map name is the name of the tmx map file (include the file extension)
 map_name ="../maps/" + YOUR_MAP_NAME;
 challenge_data->map_name = map_name;
+//Create an instance of your challenge class
 challenge = new YOURCHALLENGECLASSNAME(challenge_data);
 break;
 ```
 
-Once this code has been added, you can run your challenge. Do this by setting the next_challege field to your challenge's id. This needs to be the ChallengeData class that is created in the main function, before the game loop begins rendering. ALternatively, open up the StartScreen challenge and add another interaction square to warp you to your challenge when the player steps onto it.
+Once this code has been added, you can run your challenge. Do this by setting the next_challenge field to your challenge's id. This needs to be the ChallengeData class that is created in the main function, before the game loop begins rendering. Alternatively, open up the StartScreen challenge and add another interaction square to warp you to your challenge when the player steps onto it.
 
 # Writing challenges
 Challenges are written using API calls available in Engine and in ChallengeHelper, as well as other objects in the engine. 
 
-
-
-
 ## Making sprites (player controllable characters)
 You need to use the make_sprite function in ChallengeHelper. Read the documentation in ChallengeHelper for a description of all of the parameters. 
-```
+```C++
 //creating monkey helper
 int monkey_id = ChallengeHelper::make_sprite(
 this,
@@ -86,7 +85,7 @@ Interactable elements are objects which have been added to the Interactions laye
 When a map object moves onto this position then this interaciton wil be called. As such, they are used to trigger events such as adding items to a crate when the player moves next to it or showing some text when the user stands next to a sign.
 
 Here is some example code:
-```
+```C++
 // checking if all fruits are in crate
 ChallengeHelper::make_interaction("dropoff/", [] (int id_of_object_to_trigger) {
     //Put code to handle the event.
@@ -99,7 +98,7 @@ ChallengeHelper::make_interaction("dropoff/", [] (int id_of_object_to_trigger) {
 Objects are added to the Objects layer in the map (using Tiled). These objects are not rendered instead, these objects define named positions on the map which you can then use to make objects.  The make_objects function in ChallengeHelper is used to create objects from these named positions. This feature allows you to specify spawn points for objects the user can  interact with such as crocodiles. These objects can have their own scripts that can be executed, as explained in the next section.
  
 Here is some example code showing you how to create an object:
-```
+```C++
 int croc_id = ChallengeHelper::make_object(
 this,
 "sprite/crocodile/1",
@@ -112,7 +111,7 @@ Walkability::BLOCKED,
 ### Adding NPCs' AI
 To create the AI for NPCs, you can add a script to them. This will function in exactly the same way as the sprites however, the player cannot control the NPC or view their script in-game. Use this after a call to make_object.
 
-```
+```C++
 //Get the object's properties, replace this with the name of your character
 auto properties(map->locations.at("Objects/"+ YOUR_CHARACTER_NAME)); //Objects refers to the layer here
 //Specify the object's script, this file path is relative to src/python_embed/scripts.
@@ -125,7 +124,7 @@ croc->daemon->value->halt_soft(EntityThread::Signal::RESTART);
 
 ##Printing output
 To print output to the notification box, use the following:
-```
+```C++
 Engine::print_dialogue("Villager",
                        "Hi there!"
 );
