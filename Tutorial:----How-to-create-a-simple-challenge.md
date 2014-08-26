@@ -1,4 +1,5 @@
-The following simple tutorial is a walk through of the process to create a simple challenge
+The following tutorial is a walk through of the process to create a simple challenge.
+You will need to have intermediate C++ knowledge to follow this tutorial and basic experience with Makefiles is useful.
 
 ## Creating a challenge map
 To create challenges you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
@@ -131,7 +132,25 @@ Engine::print_dialogue("Villager",
 ```
 The first parameter is the name that will be displayed next to the text (the second paramter).
 
+### Picking up objects
+To allow NPCs and characters to pick up objects, you need to make the object pickupable. See the documentation in ChallengeHelper for more information. The following code demonstrates making an object pickupable:
+```C++
+//Get the location of the object using the name you gave it on the map.
+glm::ivec2 object_location = ChallengeHelper::get_location_object(name);
+//The location that the player steps onto the pick up the object
+glm::ivec2 pickup_location = glm::ivec2(0,0);
+//The location that the object is dropped onto
+glm::ivec2 finish_location =glm::ivec2(1,0);
+//The location that the player steps onto to drop the object off
+glm::ivec2 object_location = glm::ivec2(2,0);
+//Make this object pickupable
+ChallengeHelper::create_pickupable(object_location, object_location, finish_location, dropoff_location , object_id, true);
+```
 
-
+# Next steps
+That's all that you need to know to start working on a challenge. The basic process to initialize a challenge is as follows.
+* Start by adding a sprite for the player to control using make_sprite in ChallengeHelper
+* Iterate through your interactable objects and use make_interactable to create interaction points in the game such as the drop off point next to a crate
+* Iterate through your objects and use these to add in other player controllable characters, NPCs and objects the player can interact with (e.g. pick up), such as oranges.
 
 
