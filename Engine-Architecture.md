@@ -47,13 +47,15 @@ EventManager::get_instance().add_timed_event(GameTime::duration(0.025), [this] (
     return true;
 });
 ```
-### An example event queue
 
 # Object Manager
-The object manager is implemented and described in [object_manager.hpp](https://github.com/pyland/pyland/blob/master/src/object_manager.hpp) and [object_manager.cpp](https://github.com/pyland/pyland/blob/master/src/object_manager.cpp).
+The object manager is implemented and described in [object_manager.hpp](https://github.com/pyland/pyland/blob/master/src/object_manager.hpp) and [object_manager.cpp](https://github.com/pyland/pyland/blob/master/src/object_manager.cpp).  This class holds the database of all the objects in the game. Itmanages the objects and is used to unload them. Objects are given ids by the object manager and these ids start at one with zero indicating an invalid object. These object ids are generated in a thread safe manner.
 
+**IMPORTANT** Object shared pointers should NEVER be stored in the game or engine. Instead, **object ids should be stored**. This allows correct destruction of the objects when a challenge is unloaded as then the reference count of the pointers will reach 0 and they will be destructed.
+The shared pointers are to be used when an object needs to be manipulated, such as changing it's properties. To get the pointer, use ObjectManager::get_instance().get_object<Type>(object_id);  Here the Type of the object can be any subclass of Object. This uses a dynamic pointer cast to return the required type of object.
 
-### The rendering sequence
+# Rendering system
+
 ![The rendering sequence](https://github.com/pyland/pyland/blob/master/docs/images/map_render_sequence.png)
 ### The mapViewer references
 ![The map viewer references](https://github.com/pyland/pyland/blob/master/docs/images/map_viewer_references.png)
