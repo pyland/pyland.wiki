@@ -55,7 +55,11 @@ The object manager is implemented and described in [object_manager.hpp](https://
 The shared pointers are to be used when an object needs to be manipulated, such as changing it's properties. To get the pointer, use ObjectManager::get_instance().get_object<Type>(object_id);  Here the Type of the object can be any subclass of Object. This uses a dynamic pointer cast to return the required type of object.
 
 # Rendering system
+The rendering system is built on top of Opengl ES 2.0. The main component is renderable_component which is implemented and commented in [renderable_component.hpp](https://github.com/pyland/pyland/blob/master/src/renderable_component.hpp) and [renderable_component.cpp](https://github.com/pyland/pyland/blob/master/src/renderable_component.cpp). 
+This class holds all the referrences to the data needed to render the geometry. The idea is that this data is generated and then put into this object so that it then owns this data and is responsible for cleaning it up. When an object is rendered, this object's information is queried and used in the rendering loops.
+For example, each object has a RenderableComponent and then in the MapViewer render loop, each one is fetched and then the data contained within it is used to draw the object. The aim is to separate the rendering code from the object and Map classes.
 
+The image below shows the rendering sequence.
 ![The rendering sequence](https://github.com/pyland/pyland/blob/master/docs/images/map_render_sequence.png)
 ### The mapViewer references
 ![The map viewer references](https://github.com/pyland/pyland/blob/master/docs/images/map_viewer_references.png)
