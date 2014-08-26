@@ -1,5 +1,3 @@
-#### New Challenges
-
 #### GUI
 * [ ] Add smaller buttons - currently the graphics for the tiles are 64x64 tiles, thus limiting the smallest icon
 * [ ] Adding buttons for all the keybinding e.g. opening the editor and zoom
