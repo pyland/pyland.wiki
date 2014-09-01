@@ -5,13 +5,17 @@
 Initialises and manages the graphics system of the game. Also passes
 input events through to an owned input manager.
 
+
 ## InputManager
 
 Abstracts SDL input events and provides a callback system.
 
+
 ## GraphicsContext
 
 An abstracted, unique identifier for OpenGL contexts.
+
+
 
 # Implementation
 
@@ -22,6 +26,11 @@ An abstracted, unique identifier for OpenGL contexts.
 Desktop GL is simple to set up using SDL, and follows the standard
 proceedure for SDL2 of creating a window with OpenGL support and then
 creating an OpenGL context.
+
+Graphics initialisation happens only at startup (when the GameWindow is
+created).
+
+A call to GameWindow::update() will swap the GL buffers.
 
 ### Raspberry Pi
 
@@ -56,3 +65,36 @@ minimised), a PBuffer surface is still used. OpenGL calls must be
 permitted to run at any time, even if the game window is to be hidden,
 as certain state altering calls (loading textures, shaders, or vbos;
 enabling and disabling state; etc...) would otherwise have no effect.
+
+A call to GameWindow::update() will swap the GL buffers and trigger any
+surface reinitialisation.
+
+
+## Input Management
+
+A call to GameWindow::update() will process all the events in the SDL
+event queue. All events are passed to the appropriate window's
+InputManager. Window events (such as resizes and movements) are
+processed by the GameWindow class directly, but user input (such as
+keyboard and mouse) are handled by the InputManager.
+
+Input can have its state queried, but the InputManager also has a
+callback system. Callbacks are registered for all keyboard events, but
+filters can wrap up other functions, identify the event type, and choose
+whether or not to run the wrapped function. There are a selection of
+common filters which can be applied to callbacks (see
+src/input_management/filters.hpp).
+
+Keyboard callbacks are processed in the order the respective keys are
+pressed, such that if key A and then key B were pressed, each frame the
+callback for key A is run first, then key B. Callbacks are processed in
+the order they are registered.
+
+
+
+# Graphics Context
+
+This represents an OpenGL context. It is mostly an abstraction around
+certain parts of the GameWindow. The current active graphics context can
+be queried and set. This is primarily used to determine whether certain
+resources have been loaded in the current context.
