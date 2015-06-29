@@ -10,7 +10,9 @@ After you understand how to use Tiled, you'll be able to start building challeng
 ## Using Tiled to build a challenge map
 You need to create the following Tile layers, in this order and using these exact names - keep the capitalisation:
 * Ground
-* Overlay
+* Transision
+* Scenery
+* Scenery2
 * Collisions
 * Objects
 
@@ -20,7 +22,9 @@ Then create the following Object layers, again, in this order:
 
 ### Layer description
 * Ground: Put the ground tiles on this layer e.g. the grass
-* Overlay: Put tiles which have transparent regions on this layer e.g. trees.
+* Transition: Put tiles which represent a transition from one tile-type to another using transparencies. eg. From Beach to Grass
+* Scenery: Put scenery in this layer. Such as trees.
+* Scenery2: Put scenery which must be above other types of scenery in this layer
 * Collisions: Mark collisions on this layer. We suggest using the cross tile in the test tileset for this.
 * Objects (TMX Tile layer) This layer is for tiles which you will never need to move or interact with. It is used for tiles that you wish to change on the map e.g. animating some grass.
 * Objects (TMX Object layer): Put any characters and objects on this layer. This will be the image of the character and then give it a name such as sprite/1, fruit/1 or crocodile/1. The names are in a class/name format. This will identify the position where you want to create the character in the C++ code of the challenge. **IMPORTANT** Use Ctrl to lock the objects to a grid position when you place the object.
