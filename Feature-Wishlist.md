@@ -17,6 +17,7 @@
 * [ ] Currently the "E" keybinding opens the editor with the script of the in focus sprite, it would be nice if this open all sprite scripts.
 
 #### Python API
+* [ ] Change the core gameplay engine so that levels can be scripted in Python.
 * [ ] Adding explanation text to Python error messages to help the user to decode them, e.g. this is FileNotFound so check that you have saved your script;
 * [ ] A Python function library for the user to add to and use, allowing them to easily use code from previous challenges in later ones;
 * [ ] Display code for actions as they are done manually by the user, maybe a RECORD feature
