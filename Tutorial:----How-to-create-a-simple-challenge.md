@@ -88,7 +88,7 @@ hello_world.player_walked_on = lambda player_object: engine.show_dialogue("Hello
 
 Now whenever we walk onto the tile we will see "Hello World"
 
-![Imgur](http://i.imgur.com/9o1BPZf.gifv)
+![Imgur](http://i.imgur.com/9o1BPZf.gif)
 
 And that's it. We hope that you enjoy making challenges for Pyland! 
 
