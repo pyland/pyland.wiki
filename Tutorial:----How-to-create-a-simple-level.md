@@ -24,7 +24,7 @@ Water is also a visual layer, and it displays the water above the grass. The pic
 
 ![visual1](http://i.imgur.com/ZQpxEsl.png)
 
-Our last couple of visual layers for this level are the layers for trees and the bridges/rocks. The order in which they appear corresponds to the ordering in the tile list. Concretely, since the tree layer is above the water layer, all sprites in the tree layer will be rendered above all the sprites in the water layer, and since the water layer is above the ground layer, all of the water sprites will be rendered above the ground sprites.
+Our last couple of visual layers for this level are the layers for trees and the bridges/rocks. The order in which they appear corresponds to the ordering in the tile list. Therefore, since the tree layer is above the water layer, all tiles in the tree layer will be rendered above all the tiles in the water layer, and since the water layer is above the ground layer, all of the water tiles will be rendered above the ground tiles.
 
 ![visual2](http://imgur.com/P57vNWm.png)
 
