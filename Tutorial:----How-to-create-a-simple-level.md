@@ -77,7 +77,7 @@ player_one.focus()
 ```
 ![Imgur](http://i.imgur.com/r3GkhiV.gif)
 
-The default action for stepping on the tile_trigger is to print "I've just been walked on by: ???" but if we override the player_walked_on(self, player) method (this method is run every time the tile_trigger is stepped on) of the tile trigger, we can change the event that occurs. 
+The default action for stepping on the tile_trigger is to print "I've just been walked on by: ???" but if we override the player_walked_on(self, player) method of the tile trigger (this method is run every time the tile_trigger is stepped on), we can change the event that occurs. 
 
 The start.py file is now 
 
@@ -90,6 +90,6 @@ Now whenever we walk onto the tile we will see "Hello World"
 
 ![Imgur](http://i.imgur.com/9o1BPZf.gif)
 
-And that's it. We hope that you enjoy making challenges for Pyland! 
+And that's it. We hope that you enjoy making levels for Pyland! 
 
-The documentation on the objects and their methods will be linked here soon.
+The documentation on the objects and their methods will be linked here soon, along with a video tutorial on creating levels.
