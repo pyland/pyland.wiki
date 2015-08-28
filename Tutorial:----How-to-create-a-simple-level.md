@@ -49,22 +49,22 @@ The images below show the object layer, and the final level design with all the 
 
 We place the a sprite by selecting any tile in the tile set and placing it in the object layer. It is very important that when you place the object, you snap the sprite to the tile grid. This can by done by holding control while placing the object.
 
-The tile sprite that you place in the grid is irrelevant, as the sprite that the engine loads corresponds to the name of the object that the sprite is given in Tiled. For example in the picture below, we are naming the crocodile objects characters/enemies/crocodiles/green_crocodile/croc_0. This is telling the engine to load from the character/enemies/crocodiles/green_crocodile/ path in the game-objects folder and call the object croc_0. This object can then be referred to as 'croc_0' in the 'start.py' level script. The format of a object name is ~path to file/object_name. It is very important that the ~path_to_file name is correct, otherwise the level will not be able to load.
+The tile sprite that you place in the grid is irrelevant, as the sprite that the engine loads corresponds to the name of the object that the sprite is given in Tiled. For example in the picture below, we are naming the crocodile objects characters/enemies/crocodiles/green_crocodile/croc_0. This is telling the engine to load from the character/enemies/crocodiles/green_crocodile/ path in the game-objects folder and call the object croc_0. This object can then be referred to as 'croc_0' in python level script. The format of a object name is ~path to file/object_name. It is very important that the ~path_to_file name is correct, otherwise the level will not be able to load.
  
 ![Imgur](http://i.imgur.com/qEiWhOy.png)
 
 
-# Setting up challenge code
-Challenges are written in python code. From the project's root director, navigate to /game/levels/ and duplicate the Template folder and rename it to the name of your level. Open the folder and locate the layout.tmx file. This is the tiled map file of your level discussed above. Next open the scripts folder and locate the start.py. This is the script you can edit to customize the level. 
+# Setting up level code
+Levels are written in python code. From the Pyland root directory, navigate to /game/levels/ and duplicate the template folder. Rename it to the name of your level. Open the folder and locate the layout.tmx file. This is the tiled map file of your level discussed above. Next, open the scripts folder and locate the start.py. This is the script you can edit to customize the level.
 
 Some things you may want to call at the beginning of the level include
 
 player_one.focus() 
 
-This is assuming that you've placed an object in the tiled file that is a player and called player_one. This path to the player folder is /characters/player/, thus the name it should be given in the tiled file should be /characters/player/player_one. 
+This is assumes that you've placed an object in the tiled file that is a player and called player_one. The path to the player folder is /characters/player/, thus the name it should be given in the tiled file should be /characters/player/player_one.
 
-In script.py we can override the methods of various objects to give them different behavior.
-Below we've used the Template and created two objects, the player and a tile_trigger.
+In script.py you can override the methods of various objects to give them different behavior.
+Below we've used the template and created two objects, the player and a tile_trigger.
 
 ![Imgur](http://i.imgur.com/crocaxE.png)
 
