@@ -20,7 +20,7 @@ The visual layers are made only for aesthetic purposes. For example, in the pict
 
 ![visual0](http://i.imgur.com/tr6KDcH.png)
 
-Water is also a visual layer, and it displays the water above the grass. The picture below shows just the water layer
+Water is also a visual layer, and it displays the water above the grass. The picture below shows just the water layer.
 
 ![visual1](http://i.imgur.com/ZQpxEsl.png)
 
@@ -29,9 +29,9 @@ Our last couple of visual layers for this level are the layers for trees and the
 ![visual2](http://imgur.com/P57vNWm.png)
 
 ### Special Layers
-Special layers are ways to indicate to the engine the property of a specific tile. The special layer sprites can be found in the special layers tab of the tile-sets. Currently the special layers are standard (nothing), immovable (red tile), water (blue), and quicksand (yellow). The red-tiles indicate that objects cannot move there (e.g. a wall or a rock) and the blue tiles indicate that that tile is water (different objects may behave differently in water than on a standard tile)
+Special layers are used to indicate to the engine the property of a specific tile. The special layer tiles can be found in the 'special' tab of the tile-sets. Currently, the special tiles are standard (nothing), immovable (red tile), water (blue), and quicksand (yellow). The red-tiles indicate that objects cannot move there (e.g. a wall or a rock) and the blue tiles indicate that that tile is water (different objects may behave differently in water than on a standard tile).
 
-The picture below shows just the special layer tile and the picture following it shows the special layer on top of the visual layers. We've made it so that all of the red sprites are over the trees/rocks and the water special tile over the lake.
+The picture below shows just the special layer and the picture following it shows the special layer on top of the visual layers. We've made it so that all of the red special tiles are over the trees/rocks and the blue special tiles are over the lake.
 
 ![](http://i.imgur.com/4TiVaGe.png)
 ![](http://i.imgur.com/P0DutOg.png)
