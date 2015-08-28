@@ -40,16 +40,16 @@ NOTE: IT IS VERY IMPORTANT THAT THE NAME OF THE SPECIALLAYER IS "SpecialLayer"
 
 ###Object Layer
 
-Finally we have the juicy bit, the Object Layer. Everything in this layer contains our objects, or anything that might require scripts. For example, it would contain the main player, any npcs, any enemies, any triggers/trap doors that our player might interact with.
+Finally we have the juicy bit, the Object Layer. Everything in this layer contains our objects, or anything that might require scripts. For example, it can contain the main player, any npcs, any enemies and any triggers/trap doors that our player might interact with.
 
-The images below show the object layer, and the final tileset design with all the layers shown
+The images below show the object layer, and the final level design with all the layers
 
 ![Imgur](http://i.imgur.com/OZTf0LU.png)
 ![Imgur](http://i.imgur.com/2D3GnX0.png)
 
-We place the sprites by selecting any sprite in the tile set and placing it in the object layer. It is very important that when you place the object, you snap the sprite to the tile grid. This can by done by holding control whilst placing the object.
+We place the a sprite by selecting any tile in the tile set and placing it in the object layer. It is very important that when you place the object, you snap the sprite to the tile grid. This can by done by holding control while placing the object.
 
-The tile sprite that you place into the grid is irrelevant, as the sprite that the engine loads corresponds to the name of the object we've just inserted. For example in the picture below, we are naming the crocodile objects characters/enemies/crocodiles/croc_0. This is telling the engine to load from the character/enemies/crocodiles path in the game-objects folder and call the object croc_0. The format of a object name is ~path to file/object_name. It is very important that the ~path_to_file name is correct, or else the level will not be able to load
+The tile sprite that you place in the grid is irrelevant, as the sprite that the engine loads corresponds to the name of the object that the sprite is given in Tiled. For example in the picture below, we are naming the crocodile objects characters/enemies/crocodiles/green_crocodile/croc_0. This is telling the engine to load from the character/enemies/crocodiles/green_crocodile/ path in the game-objects folder and call the object croc_0. This object can then be referred to as 'croc_0' in the 'start.py' level script. The format of a object name is ~path to file/object_name. It is very important that the ~path_to_file name is correct, otherwise the level will not be able to load.
  
 ![Imgur](http://i.imgur.com/qEiWhOy.png)
 
