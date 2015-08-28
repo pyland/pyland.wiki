@@ -1,8 +1,8 @@
-The following tutorial is a walk-through of the process to create a simple challenge.
+The following tutorial is a walk-through of the process to create a simple level.
 You will need to have intermediate python knowledge to follow this tutorial.
 
-## Creating a challenge map
-To create challenges you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
+## Creating a map
+To create maps you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
 
 Once you've installed Tiled, open up the editor and then work through the tutorials on the Tiled website: https://github.com/bjorn/tiled/wiki. 
 
@@ -24,7 +24,7 @@ Water is also a visual layer, and it displays the water above the grass. The pic
 
 ![visual1](http://i.imgur.com/ZQpxEsl.png)
 
-Our last couple of visual layers for this level are the layers for trees and the bridges/rocks. The order in which they appear correspond to the ordering in the tile list. Concretely, since the tree layer is above the water layer, all sprites in the tree layer will be rendered above all the sprites in the water layer, and since the water layer is above the ground layer, all of the water sprites will be rendered above the ground sprites.
+Our last couple of visual layers for this level are the layers for trees and the bridges/rocks. The order in which they appear corresponds to the ordering in the tile list. Concretely, since the tree layer is above the water layer, all sprites in the tree layer will be rendered above all the sprites in the water layer, and since the water layer is above the ground layer, all of the water sprites will be rendered above the ground sprites.
 
 ![visual2](http://imgur.com/P57vNWm.png)
 
