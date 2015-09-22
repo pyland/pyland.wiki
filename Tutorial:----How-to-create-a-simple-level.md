@@ -4,7 +4,7 @@ You will need to have intermediate python knowledge to follow this tutorial.
 ## Creating a map
 To create maps you will need to have installed the Tiled editor: http://www.mapeditor.org/ or `sudo apt-get install tiled`.
 
-Once you've installed Tiled, open up the editor and then work through the tutorials on the Tiled website: https://github.com/bjorn/tiled/wiki. 
+Once you've installed Tiled, open up the editor and then follow this video on using Tiled with Pyland: https://youtu.be/HocPWQgqcNc. You may wish to work through the tutorials on the Tiled website: https://github.com/bjorn/tiled/wiki.
 
 After you understand how to use Tiled, you'll be able to start building challenges.
 ## Using Tiled to build a challenge map
